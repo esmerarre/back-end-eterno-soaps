@@ -14,6 +14,7 @@ def create_product(product: ProductCreate, db: Session = Depends(get_db)):
     new_product = Product(
         name=product.name,
         description=product.description,
+        long_description=product.long_description,
         ingredients=product.ingredients,
         img_key=product.img_key
     )
@@ -36,6 +37,7 @@ def update_product(product_id: int, updated_product: ProductCreate, db: Session 
     product = validate_model(db, Product, product_id)
     product.name = updated_product.name
     product.description = updated_product.description
+    product.long_description = updated_product.long_description
     product.ingredients = updated_product.ingredients
     product.img_key = updated_product.img_key
     db.commit()

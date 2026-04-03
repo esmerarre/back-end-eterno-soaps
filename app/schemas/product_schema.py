@@ -7,6 +7,7 @@ from app.routes.route_utilities import generate_signed_url
 class ProductBase(BaseModel):
     name: str
     description: str
+    long_description: Optional[str] = None
     ingredients: List[str]
     img_key: Optional[str]
 
@@ -40,6 +41,7 @@ class ProductSummary(BaseModel):  # No category reference
     id: int
     name: str
     description: str
+    long_description: Optional[str] = None
     ingredients: List[str]
     img_key: Optional[str]
     variants: List[ProductVariantRead] = []

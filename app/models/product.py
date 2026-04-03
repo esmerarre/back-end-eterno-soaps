@@ -1,6 +1,6 @@
 from __future__ import annotations
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import JSON, String
+from sqlalchemy import JSON, String, Text
 from .category import Category
 from .product_categories import association_table
 from .base import Base
@@ -15,6 +15,7 @@ class Product(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(index=True)
     description: Mapped[str]
+    long_description: Mapped[str | None] = mapped_column(Text, nullable=True)
     ingredients: Mapped[list] = mapped_column(JSON)
     img_key: Mapped[str | None] = mapped_column(String, nullable=True)
 
