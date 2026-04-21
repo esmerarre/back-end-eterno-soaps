@@ -27,6 +27,7 @@ class CheckoutRequest(BaseModel):
 def create_checkout_session(data: CheckoutRequest):
     try:
         session = stripe.checkout.Session.create(
+            mode="payment",
             payment_method_types=["card"],
             line_items=[
                 {
@@ -39,7 +40,17 @@ def create_checkout_session(data: CheckoutRequest):
                 }
                 for item in data.items
             ],
-            mode="payment",
+        shipping_address_collection={
+            "allowed_countries": ["US"],
+            },
+        shipping_options=[
+            {
+                "shipping_rate": "shr_1TOkaALKsJCtJjiLcl80guKw",
+            },
+            {
+                "shipping_rate": "shr_1TOkZRLKsJCtJjiLT2aTr9Tl",
+            },
+        ],
             success_url=f"{FRONTEND_URL}/success",
             cancel_url=f"{FRONTEND_URL}/cancel",
         )
